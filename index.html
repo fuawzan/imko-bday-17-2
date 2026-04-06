@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Imko 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffd1dc, #ffe4e1);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Lock screen */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffe4e1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    margin-top: 10px;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* Envelope */
+.envelope {
+    width: 220px;
+    height: 150px;
+    background: #ff4d6d;
+    margin: 120px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 75px solid #ff758c;
+}
+
+/* Letter */
+.letter {
+    width: 80%;
+    max-width: 500px;
+    background: white;
+    color: #ff4d6d;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    display: none;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* Name animation */
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #ff4d6d;
+    width: 0;
+    animation: typing 3s steps(10, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating */
+.float {
+    position: fixed;
+    bottom: -10px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h2>Enter the special nickname 💕</h2>
+    <input type="password" id="password" placeholder="Type here...">
+    <button onclick="checkPassword()">Unlock 💌</button>
+    <div id="error" class="error"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <div class="letter" id="letter">
+
+        <div class="name">Imko 💕</div>
+
+        <p>
+            I made this just for you.  
+            Even though we’re far apart, you’re always on my mind.  
+            Every moment without you just makes me realize how much you mean to me.
+        </p>
+
+        <p>
+            I miss you, I think about you, and I can’t wait for the day I finally get to be with you again.  
+        </p>
+
+        <p>
+            You’re not just someone in my life… you’re my favorite person. 💖
+        </p>
+
+        <p>
+            I love you forever my princess.  
+            <br><br>
+            — Fauzan 💌
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function checkPassword() {
+    let input = document.getElementById("password").value.toLowerCase();
+    if (input === "bobbo") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong nickname 😢 try again";
+    }
+}
+
+function openLetter() {
+    document.querySelector(".envelope").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+}
+
+/* Floating hearts + lilies */
+setInterval(() => {
+    let item = document.createElement("div");
+    item.className = "float";
+    item.innerHTML = Math.random() > 0.5 ? "💖" : "🌷";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
